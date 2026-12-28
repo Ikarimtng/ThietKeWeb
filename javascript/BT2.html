@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 2 - Đếm ký tự</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 20px auto; }
+  fieldset { margin-bottom: 20px; }
+  input[type=text], textarea { width: 100%; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<h1>Bài 2: Đếm ký tự trong chuỗi</h1>
+
+<!-- BÀI 2 - GIAO DIỆN CÁCH 1 -->
+<fieldset>
+  <legend>Cách 1: Form, nhập từ textbox, xuất ra textbox</legend>
+  Nhập chuỗi: <input type="text" id="s1"><br><br>
+  <button onclick="cach1()">Đếm</button><br><br>
+  <textarea id="kq1" rows="5" readonly></textarea>
+</fieldset>
+
+<!-- BÀI 2 - GIAO DIỆN CÁCH 2 -->
+<fieldset>
+  <legend>Cách 2: Như cách 1 nhưng xây dựng hàm</legend>
+  Nhập chuỗi: <input type="text" id="s2"><br><br>
+  <button onclick="cach2()">Đếm</button><br><br>
+  <textarea id="kq2" rows="5" readonly></textarea>
+</fieldset>
+
+<!-- ===== JAVASCRIPT CỦA BÀI 2 ===== -->
+<script>
+  // ===== BÀI 2: ĐẾM KÝ TỰ TRONG CHUỖI =====
+
+  // ---------- BÀI 2 - Cách 1: form, không xây dựng hàm đếm riêng ----------
+  function cach1() {
+    var chuoi = document.getElementById("s1").value;
+    var thuong = 0, hoa = 0, so = 0, trang = 0;
+    for (var i = 0; i < chuoi.length; i++) {
+      var c = chuoi.charAt(i);
+      if (c >= "a" && c <= "z") thuong++;
+      else if (c >= "A" && c <= "Z") hoa++;
+      else if (c >= "0" && c <= "9") so++;
+      else if (c === " ") trang++;
+    }
+    document.getElementById("kq1").value =
+      "Ký tự thường: " + thuong + "\n" +
+      "Ký tự hoa: " + hoa + "\n" +
+      "Ký tự số: " + so + "\n" +
+      "Khoảng trắng: " + trang;
+  }
+
+  // ---------- BÀI 2 - Cách 2: như cách 1 nhưng xây dựng hàm ----------
+  function demKyTu(chuoi) {
+    var kq = { thuong: 0, hoa: 0, so: 0, trang: 0 };
+    for (var i = 0; i < chuoi.length; i++) {
+      var c = chuoi.charAt(i);
+      if (c >= "a" && c <= "z") kq.thuong++;
+      else if (c >= "A" && c <= "Z") kq.hoa++;
+      else if (c >= "0" && c <= "9") kq.so++;
+      else if (c === " ") kq.trang++;
+    }
+    return kq;
+  }
+
+  function cach2() {
+    var chuoi = document.getElementById("s2").value;
+    var kq = demKyTu(chuoi);
+    document.getElementById("kq2").value =
+      "Ký tự thường: " + kq.thuong + "\n" +
+      "Ký tự hoa: " + kq.hoa + "\n" +
+      "Ký tự số: " + kq.so + "\n" +
+      "Khoảng trắng: " + kq.trang;
+  }
+</script>
+</body>
+</html>

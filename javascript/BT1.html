@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 1 - Số hoàn hảo</title>
+</head>
+<body>
+<h1>Bài 1: Số hoàn hảo</h1>
+
+<!-- BÀI 1 - GIAO DIỆN CÁCH 1 -->
+<h3>Cách 1: Nhập n từ prompt, xuất ra console (F12)</h3>
+<button onclick="cach1()">Nhập n</button>
+
+<!-- BÀI 1 - GIAO DIỆN CÁCH 2 -->
+<h3>Cách 2: Nhập n từ textbox, xuất ra textbox</h3>
+Nhập n: <input type="number" id="n2">
+<button onclick="cach2()">Kiểm tra</button><br>
+<textarea id="kq2" rows="4" cols="50"></textarea>
+
+<!-- BÀI 1 - GIAO DIỆN CÁCH 3 -->
+<h3>Cách 3: Như cách 2 nhưng xây dựng hàm</h3>
+Nhập n: <input type="number" id="n3">
+<button onclick="cach3()">Kiểm tra</button><br>
+<textarea id="kq3" rows="4" cols="50"></textarea>
+
+<!-- ===== JAVASCRIPT CỦA BÀI 1 ===== -->
+<script>
+  // ---------- BÀI 1 - Cách 1: prompt + console ----------
+  function cach1() {
+    var n = parseInt(prompt("Nhập n:"));
+
+    // Kiểm tra n có phải số hoàn hảo không
+    var tong = 0;
+    for (var j = 1; j < n; j++) {
+      if (n % j == 0) tong += j;
+    }
+    if (tong == n && n > 1) console.log(n + " là số hoàn hảo");
+    else console.log(n + " không phải là số hoàn hảo");
+
+    // Hiển thị các số hoàn hảo từ 1 đến n
+    var kq = "";
+    for (var i = 1; i <= n; i++) {
+      var t = 0;
+      for (var k = 1; k < i; k++) {
+        if (i % k == 0) t += k;
+      }
+      if (t == i && i > 1) kq += i + " ";
+    }
+    console.log("Các số hoàn hảo từ 1 đến " + n + ": " + kq);
+  }
+
+  // ---------- BÀI 1 - Cách 2: textbox, không dùng hàm riêng ----------
+  function cach2() {
+    var n = parseInt(document.getElementById("n2").value);
+
+    // Kiểm tra n có phải số hoàn hảo không
+    var tong = 0;
+    for (var j = 1; j < n; j++) {
+      if (n % j == 0) tong += j;
+    }
+    var kq = "";
+    if (tong == n && n > 1) kq += n + " là số hoàn hảo\n";
+    else kq += n + " không phải là số hoàn hảo\n";
+
+    // Hiển thị các số hoàn hảo từ 1 đến n
+    var ds = "";
+    for (var i = 1; i <= n; i++) {
+      var t = 0;
+      for (var k = 1; k < i; k++) {
+        if (i % k == 0) t += k;
+      }
+      if (t == i && i > 1) ds += i + " ";
+    }
+    kq += "Các số hoàn hảo từ 1 đến " + n + ": " + ds;
+    document.getElementById("kq2").value = kq;
+  }
+
+  // ---------- BÀI 1 - Cách 3: textbox + xây dựng hàm ----------
+  function laSoHoanHao(so) {
+    var tong = 0;
+    for (var i = 1; i < so; i++) {
+      if (so % i == 0) tong += i;
+    }
+    return tong == so && so > 1;
+  }
+
+  function cach3() {
+    var n = parseInt(document.getElementById("n3").value);
+
+    // Kiểm tra n có phải số hoàn hảo không
+    var kq = "";
+    if (laSoHoanHao(n)) kq += n + " là số hoàn hảo\n";
+    else kq += n + " không phải là số hoàn hảo\n";
+
+    // Hiển thị các số hoàn hảo từ 1 đến n
+    var ds = "";
+    for (var i = 1; i <= n; i++) {
+      if (laSoHoanHao(i)) ds += i + " ";
+    }
+    kq += "Các số hoàn hảo từ 1 đến " + n + ": " + ds;
+    document.getElementById("kq3").value = kq;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 3 - Kiểm tra mật khẩu</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 20px auto; }
+  fieldset { margin-bottom: 20px; }
+  input[type=text] { width: 100%; box-sizing: border-box; }
+  .ok { color: green; }
+  .loi { color: red; }
+</style>
+</head>
+<body>
+<h1>Bài 3: Kiểm tra mật khẩu</h1>
+<p>Yêu cầu: ít nhất 8 ký tự, có ít nhất 1 chữ hoa, 1 chữ thường, 1 chữ số.</p>
+
+<!-- BÀI 3 - GIAO DIỆN CÁCH 1 -->
+<fieldset>
+  <legend>Cách 1: Form, nhập từ textbox, xuất ra thẻ p</legend>
+  Nhập mật khẩu: <input type="text" id="mk1"><br><br>
+  <button onclick="cach1()">Kiểm tra</button>
+  <p id="kq1"></p>
+</fieldset>
+
+<!-- BÀI 3 - GIAO DIỆN CÁCH 2 -->
+<fieldset>
+  <legend>Cách 2: Như cách 1 nhưng xây dựng hàm</legend>
+  Nhập mật khẩu: <input type="text" id="mk2"><br><br>
+  <button onclick="cach2()">Kiểm tra</button>
+  <p id="kq2"></p>
+</fieldset>
+
+<!-- ===== JAVASCRIPT CỦA BÀI 3 ===== -->
+<script>
+  // ===== BÀI 3: KIỂM TRA MẬT KHẨU =====
+  // Yêu cầu: >= 8 ký tự, có ít nhất 1 chữ hoa, 1 chữ thường, 1 chữ số
+
+  // ---------- BÀI 3 - Cách 1: form, xuất kết quả ra thẻ p ----------
+  function cach1() {
+    var mk = document.getElementById("mk1").value;
+    var coHoa = false, coThuong = false, coSo = false;
+    for (var i = 0; i < mk.length; i++) {
+      var c = mk.charAt(i);
+      if (c >= "A" && c <= "Z") coHoa = true;
+      else if (c >= "a" && c <= "z") coThuong = true;
+      else if (c >= "0" && c <= "9") coSo = true;
+    }
+    var p = document.getElementById("kq1");
+    if (mk.length >= 8 && coHoa && coThuong && coSo) {
+      p.className = "ok";
+      p.innerHTML = "Mật khẩu hợp lệ";
+    } else {
+      p.className = "loi";
+      p.innerHTML = "Mật khẩu không hợp lệ";
+    }
+  }
+
+  // ---------- BÀI 3 - Cách 2: như cách 1 nhưng xây dựng hàm ----------
+  function kiemTraMatKhau(mk) {
+    var coHoa = false, coThuong = false, coSo = false;
+    for (var i = 0; i < mk.length; i++) {
+      var c = mk.charAt(i);
+      if (c >= "A" && c <= "Z") coHoa = true;
+      else if (c >= "a" && c <= "z") coThuong = true;
+      else if (c >= "0" && c <= "9") coSo = true;
+    }
+    return mk.length >= 8 && coHoa && coThuong && coSo;
+  }
+
+  function cach2() {
+    var mk = document.getElementById("mk2").value;
+    var p = document.getElementById("kq2");
+    if (kiemTraMatKhau(mk)) {
+      p.className = "ok";
+      p.innerHTML = "Mật khẩu hợp lệ";
+    } else {
+      p.className = "loi";
+      p.innerHTML = "Mật khẩu không hợp lệ";
+    }
+  }
+</script>
+</body>
+</html>

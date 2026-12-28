@@ -1,0 +1,399 @@
+* { 
+    margin: 0;
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body { 
+    font-family: Arial, sans-serif; 
+    color: #0f172a; 
+    line-height: 1.6; 
+}
+a { 
+    text-decoration: none; 
+    color: inherit; 
+}
+ul { list-style: none; }
+
+/* ----- Header ----- */
+header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 16px 60px; 
+    border-bottom: 1px solid #e2e8f0; 
+}
+
+header > div:first-child a {
+    font-size: 20px; 
+    font-weight: bold; 
+}
+
+header nav ul { 
+    display: flex; 
+    gap: 30px; 
+}
+
+header nav a { color: #64748b; }
+header > div:last-child { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+header > div:last-child a:last-child { 
+    background: #6366f1; 
+    color: #fff; 
+    padding: 8px 20px; 
+    border-radius: 20px; 
+}
+
+/* ----- Section chung ----- */
+section { 
+    padding: 60px 24px; 
+    text-align: center; 
+}
+
+/* Tiêu đề section 2-5 (không áp dụng cho hero và phần kêu gọi) */
+section:not(:first-child):not(:last-child) > div:first-child span { 
+    color: #6366f1; 
+    font-weight: bold; 
+    font-size: 13px; 
+}
+
+section:not(:first-child):not(:last-child) > div:first-child h2 { 
+    font-size: 32px; 
+    margin: 8px 0; 
+}
+
+section:not(:first-child):not(:last-child) > div:first-child p { 
+    color: #64748b; 
+    margin-bottom: 30px; 
+}
+
+/* Các lưới 3 cột (tính năng, cách hoạt động, bảng giá, đánh giá) */
+section:nth-child(2) > div:nth-child(2),
+section:nth-child(3) > div:nth-child(2),
+section:nth-child(4) > div:nth-child(2),
+section:nth-child(5) > div:nth-child(2) {
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; 
+    max-width: 1000px; 
+    margin: 0 auto;
+}
+section:nth-child(2) > div:nth-child(2) > div,
+section:nth-child(4) > div:nth-child(2) > div,
+section:nth-child(5) > div:nth-child(2) > div {
+    background: #f8fafc; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 12px; 
+    padding: 24px; 
+    text-align: left;
+}
+section:nth-child(3) { background: #f8fafc; }
+section p { color: #64748b; }
+
+/* ----- Hero ----- */
+section:first-child { text-align: left; }
+section:first-child > div { 
+    display: flex; 
+    align-items: center; 
+    gap: 40px; 
+    max-width: 1000px; 
+    margin: 0 auto; 
+}
+
+section:first-child > div > div { flex: 1; }
+section:first-child > div > div:first-child > span { 
+    background: #eef2ff; 
+    color: #4f46e5; 
+    padding: 4px 12px; 
+    border-radius: 20px; 
+    font-size: 13px; 
+}
+
+h1 { 
+    font-size: 48px; 
+    line-height: 1.2; 
+    margin: 16px 0; 
+}
+
+h1 span {
+    display: block;
+    color: #a855f7;
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+section:first-child > div > div:first-child > div:nth-of-type(1) { 
+    margin: 24px 0; 
+    display: flex; 
+    gap: 12px; 
+}
+
+section:first-child > div > div:first-child > div:nth-of-type(1) a { 
+    padding: 10px 22px; 
+    border-radius: 20px; 
+    border: 1px solid #e2e8f0; 
+}
+
+section:first-child > div > div:first-child > div:nth-of-type(1) a:first-child { 
+    background: #6366f1; 
+    color: #fff; 
+    border-color: #6366f1; 
+}
+
+section:first-child > div > div:first-child > div:nth-of-type(2) { 
+    display: flex; 
+    gap: 30px; 
+}
+
+section:first-child strong { 
+    display: block; 
+    font-size: 22px; 
+}
+
+section:first-child > div > div:first-child > div:nth-of-type(2) span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Thẻ "Hôm nay" */
+section:first-child > div > div:last-child > div { 
+    border: 1px solid #e2e8f0; 
+    border-radius: 12px; 
+    padding: 16px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+}
+
+section:first-child > div > div:last-child > div > div { 
+    background: #f8fafc; 
+    padding: 10px 14px; 
+    margin-top: 8px; 
+    border-radius: 8px; 
+}
+
+section:first-child > div > div:last-child > div > div:first-child {
+    background: none; 
+    padding: 0; 
+}
+
+/* Thanh tiêu đề: 3 chấm + chữ "Hôm nay" */
+section:first-child > div > div:last-child > div > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+section:first-child > div > div:last-child > div > div:first-child span:nth-child(-n + 3) {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ef4444;
+}
+
+section:first-child > div > div:last-child > div > div:first-child span:nth-child(2) { background: #f59e0b; }
+section:first-child > div > div:last-child > div > div:first-child span:nth-child(3) { background: #22c55e; }
+section:first-child > div > div:last-child > div > div:first-child span:nth-child(4) { margin-left: 6px; }
+
+/* Các dòng công việc */
+section:first-child > div > div:last-child > div > div:nth-child(n + 2) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    border: 1px solid transparent;
+}
+
+/* Ô tròn đầu dòng cho việc chưa xong */
+section:first-child > div > div:last-child > div > div:nth-child(n + 3)::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    background: #fff;
+}
+
+/* Dòng 1: đã xong (dấu ✔ xanh + chữ gạch ngang) */
+section:first-child > div > div:last-child > div > div:nth-child(2) span:first-child {
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: #fff;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+section:first-child > div > div:last-child > div > div:nth-child(2) span:last-child {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+/* Dòng 2: ưu tiên cao (viền tím + nhãn bên phải) */
+section:first-child > div > div:last-child > div > div:nth-child(3) {
+    background: #eef2ff;
+    border-color: #6366f1;
+}
+
+section:first-child > div > div:last-child > div > div:nth-child(3) span:last-child {
+    margin-left: auto;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: #4f46e5;
+    background: #fff;
+    border: 1px solid #c7d2fe;
+    border-radius: 6px;
+}
+
+/* ----- Tính năng / Cách hoạt động ----- */
+section:nth-child(2) span { font-size: 28px; }
+section:nth-child(3) > div:nth-child(2) > div span { 
+    display: inline-block; 
+    width: 44px; 
+    height: 44px; 
+    line-height: 44px; 
+    background: #e0e7ff; 
+    color: #6366f1; 
+    border-radius: 50%; 
+    font-weight: bold; 
+    margin-bottom: 10px; 
+}
+
+/* ----- Bảng giá ----- */
+section:nth-child(4) strong { font-size: 28px; }
+section:nth-child(4) ul { margin: 16px 0; }
+section:nth-child(4) li { 
+    color: #64748b; 
+    padding: 4px 0; 
+}
+
+section:nth-child(4) li::before { 
+    content: "✓ "; 
+    color: #6366f1; 
+}
+
+section:nth-child(4) > div:nth-child(2) > div > a { 
+    display: block; 
+    text-align: center; 
+    padding: 10px; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 20px; 
+    background: #fff; 
+}
+
+section:nth-child(4) > div:nth-child(2) > div:nth-child(2) { 
+    border: 2px solid #6366f1; 
+    background: #fff; 
+}
+
+section:nth-child(4) > div:nth-child(2) > div:nth-child(2) > span { 
+    background: #6366f1; 
+    color: #fff; 
+    padding: 2px 10px; 
+    border-radius: 10px; 
+    font-size: 12px; 
+}
+
+section:nth-child(4) > div:nth-child(2) > div:nth-child(2) > a { 
+    background: #6366f1; 
+    color: #fff; 
+}
+
+/* ----- Đánh giá ----- */
+section:nth-child(5) > div:nth-child(2) > div > div:first-child { color: #f59e0b; }
+section:nth-child(5) strong { 
+    display: block;
+    margin-top: 12px; 
+}
+
+/* ----- Kêu gọi hành động ----- */
+section:last-child > div { 
+    max-width: 900px; 
+    margin: 0 auto; 
+    padding: 50px 24px; 
+    color: #fff; 
+    border-radius: 20px; 
+    background: linear-gradient(135deg, #6366f1, #ec4899); 
+}
+
+section:last-child h2 { font-size: 32px; }
+
+section:last-child p { 
+    color: #fff; 
+    margin: 10px 0 24px; 
+}
+
+form { 
+    display: flex; 
+    justify-content: center; 
+    gap: 10px; 
+    margin-bottom: 14px; 
+}
+
+input { 
+    padding: 10px 18px; 
+    border: none; 
+    border-radius: 20px; 
+    width: 260px; 
+}
+
+button { 
+    padding: 10px 20px; 
+    border: none; 
+    border-radius: 20px; 
+    background: #0f172a; 
+    color: #fff; 
+    cursor: pointer; 
+}
+
+section:last-child > div > div { 
+    display: flex; 
+    justify-content: center; 
+    gap: 16px; 
+    font-size: 13px; 
+}
+
+/* ----- Footer ----- */
+footer { 
+    padding: 40px 60px 20px; 
+    border-top: 1px solid #e2e8f0; 
+}
+
+footer > div:first-child { 
+    display: flex; 
+    justify-content: space-between; 
+    gap: 30px; 
+}
+
+footer > div:first-child > div:first-child { max-width: 250px; }
+footer p { 
+    color: #64748b; 
+    font-size: 13px; 
+}
+
+footer h4 { margin-bottom: 10px; }
+footer li { 
+    margin-bottom: 8px; 
+    font-size: 13px; color: #64748b; 
+}
+
+footer > div:last-child { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-top: 30px; 
+    padding-top: 16px; 
+    border-top: 1px solid #e2e8f0; 
+    font-size: 13px; 
+    color: #64748b; 
+}
+
+footer > div:last-child div { 
+    display: flex; 
+    gap: 20px; 
+}

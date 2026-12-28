@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập CSS</title>
+    <style>
+        /* BÀI 1 */
+        #bai1 {
+            width: 400px;
+            font-family: Arial, sans-serif;
+        }
+        #bai1 form {
+            border: 2px solid lightgray;
+            padding: 20px;
+        }
+        #bai1 p {
+            color: gray;
+        }
+        #bai1 label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        /* 1. Ô nhập */
+        #bai1 input[type="text"],
+        #bai1 input[type="email"],
+        #bai1 input[type="number"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 2px solid gray;
+            border-radius: 6px;
+        }
+        #bai1 input:required {
+            border-left: 5px solid purple;
+        }
+        #bai1 input:optional {
+            border-left: 5px solid gray;
+        }
+
+        /* 2. Email */
+        #bai1 input[type="email"]:invalid {
+            border-bottom: 4px solid red;
+        }
+        #bai1 input[type="email"]:valid {
+            border-bottom: 4px solid blue;
+        }
+
+        /* 3. Tuổi */
+        #bai1 input[type="number"]:in-range {
+            background-color: #e6fff0;
+        }
+        #bai1 input[type="number"]:out-of-range {
+            background-color: #ffe6ee;
+        }
+
+        /* 4. Readonly và disabled */
+        #bai1 input[readonly] {
+            background-color: lightgray;
+            font-weight: bold;
+        }
+        #bai1 input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* 5. Focus */
+        #bai1 form:focus-within {
+            border-color: teal;
+        }
+        #bai1 input:focus-visible,
+        #bai1 button:focus-visible {
+            outline: 3px solid orange;
+        }
+
+        /* 6. Checkbox, radio */
+        #bai1 input:checked + label {
+            background-color: #dcfce7;
+            font-weight: bold;
+        }
+        #bai1 input[type="radio"]:default + label {
+            border-bottom: 2px dashed purple;
+        }
+        #bai1 fieldset label,
+        #bai1 .dongy label {
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        /* 7. Nhãn Họ tên */
+        #bai1 .hoten {
+            position: relative;
+        }
+        #bai1 .hoten label {
+            position: absolute;
+            left: 15px;
+            top: 12px;
+            margin: 0;
+        }
+        #bai1 .hoten input::placeholder {
+            color: transparent;
+        }
+        #bai1 .hoten input:focus + label,
+        #bai1 .hoten input:not(:placeholder-shown) + label {
+            top: -8px;
+            font-size: 12px;
+            background-color: white;
+        }
+
+        /* 8. Nút Khôi phục */
+        #bai1 button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: darkblue;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+        #bai1 button:hover {
+            background-color: blue;
+        }
+        #bai1 button:active {
+            transform: translateY(2px);
+        }
+
+        /* BÀI 2 */
+        #bai2 {
+            display: flex;
+            gap: 20px;
+            font-family: Arial, sans-serif;
+        }
+        #bai2 .card {
+            width: 300px;
+            border: 2px solid lightgray;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        #bai2 .featured {
+            background-color: #eff6ff;
+            border-top: 8px solid orange;
+            outline: 3px solid teal;
+        }
+        #bai2 h3,
+        #bai2 .price {
+            color: teal;
+        }
+        #bai2 .price {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        #bai2 .badge {
+            background-color: #fef3c7;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        #bai2 ul {
+            list-style: none;
+            padding: 0;
+        }
+        #bai2 li::before {
+            content: "✓ ";
+            color: green;
+        }
+        #bai2 li.no {
+            text-decoration: line-through;
+        }
+        #bai2 li.no::before {
+            content: "✕ ";
+        }
+        #bai2 input:checked + label {
+            background-color: #dcfce7;
+            font-weight: bold;
+        }
+        #bai2 input:disabled + label {
+            opacity: 0.5;
+        }
+        #bai2 button {
+            display: block;
+            margin-top: 10px;
+            padding: 12px 20px;
+            background-color: darkblue;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+        #bai2 button:hover {
+            background-color: blue;
+        }
+        #bai2 button:disabled {
+            background-color: lightsteelblue;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div id="bai1">
+        <form>
+            <h2>Đặt lịch tư vấn</h2>
+            <p>Các mục * là bắt buộc. Biểu mẫu minh họa không gửi dữ liệu.</p>
+            <div class="hoten">
+                <input type="text" id="hoten" placeholder=" " required>
+                <label for="hoten">Họ tên *</label>
+            </div>
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="ban@example.com" required>
+            <label for="tuoi">Tuổi (18–60) *</label>
+            <input type="number" id="tuoi" min="18" max="60" value="22" required>
+            <label for="mahoso">Mã hồ sơ</label>
+            <input type="text" id="mahoso" value="TV-2026-108" readonly>
+            <label for="uudai">Ưu đãi</label>
+            <input type="text" id="uudai" placeholder="Chưa được mở" disabled>
+            <label for="ghichu">Ghi chú tùy chọn</label>
+            <input type="text" id="ghichu">
+            <fieldset>
+                <legend>Hình thức tư vấn</legend>
+                <input type="radio" name="hinhthuc" id="online" checked>
+                <label for="online">Trực tuyến · mặc định</label><br>
+                <input type="radio" name="hinhthuc" id="trungtam">
+                <label for="trungtam">Tại trung tâm</label>
+            </fieldset>
+            <div class="dongy">
+                <input type="checkbox" id="dongy" required>
+                <label for="dongy">Tôi đồng ý được liên hệ tư vấn *</label>
+            </div>
+            <button type="reset">Khôi phục</button>
+        </form>
+    </div>
+    <div id="bai2">
+        <div class="card">
+            <h3>Starter</h3>
+            <p>Dành cho dự án cá nhân.</p>
+            <p class="price">99.000 đ</p>
+            <ul>
+                <li>10 GB lưu trữ</li>
+                <li>1 website</li>
+                <li class="no">Hỗ trợ ưu tiên</li>
+            </ul>
+            <input type="radio" name="goi" id="starter">
+            <label for="starter">Chọn Starter</label>
+            <button type="button">Xem cách bắt đầu</button>
+        </div>
+        <div class="card featured">
+            <span class="badge">Được đề xuất</span>
+            <h3>Professional</h3>
+            <p>Dành cho nhóm đang phát triển.</p>
+            <p class="price">249.000 đ</p>
+            <ul>
+                <li>100 GB lưu trữ</li>
+                <li>10 website</li>
+                <li>Hỗ trợ ưu tiên</li>
+            </ul>
+            <input type="radio" name="goi" id="pro" checked>
+            <label for="pro">Chọn Professional</label>
+            <button type="button">Tìm hiểu nâng cấp</button>
+        </div>
+        <div class="card">
+            <span class="badge">Sắp ra mắt</span>
+            <h3>Enterprise</h3>
+            <p>Dành cho tổ chức lớn.</p>
+            <p class="price">Liên hệ</p>
+            <ul>
+                <li>Hạ tầng riêng</li>
+                <li>Quản trị tập trung</li>
+                <li>Hỗ trợ chuyên biệt</li>
+            </ul>
+            <input type="radio" name="goi" id="ent" disabled>
+            <label for="ent">Chưa mở đăng ký</label>
+            <button type="button" disabled>Sắp ra mắt</button>
+        </div>
+    </div>
+</body>
+</html>
